@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+
+# Machine-specific game paths — NEVER commit this, it contains your local
+# install directory (e.g. C:\Program Files...\The Planet Crafter) which is
+# both machine-specific and mildly identifying.
+solution_private.targets
+
+# IDE / editor
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS cruft
+Thumbs.db
+.DS_Store
+
+# NuGet
+*.nupkg
+packages/

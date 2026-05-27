@@ -1,0 +1,20 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <!--
+    SETUP: copy this file to "solution_private.targets" (remove the .example)
+    in the same folder, then edit <GameDir> to point at YOUR Planet Crafter
+    install. The real file is gitignored so personal paths stay out of the repo.
+  -->
+
+  <PropertyGroup>
+    <GameDir>C:\Program Files (x86)\Steam\steamapps\common\The Planet Crafter\</GameDir>
+    <GameManaged>$(GameDir)Planet Crafter_Data\Managed\</GameManaged>
+    <PluginsFolder>$(GameDir)BepInEx\plugins</PluginsFolder>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AuthorName>AshAuryn</AuthorName>
+    <Destination>$(PluginsFolder)\$(AuthorName) - $(Description)</Destination>
+  </PropertyGroup>
+
+</Project>

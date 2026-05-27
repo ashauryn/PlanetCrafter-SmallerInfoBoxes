@@ -1,0 +1,9 @@
+{
+  "name": "Smaller_Info_Boxes",
+  "version_number": "1.0.0",
+  "website_url": "https://www.nexusmods.com/theplanetcrafter",
+  "description": "Shrinks the item info box that appears on hover so it stops covering the item grid. Optional translucent background.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2100"
+  ]
+}

@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>InfoBoxScaler</AssemblyName>
+    <Product>Smaller Info Boxes</Product>
+    <Description>(UI) Smaller Info Boxes</Description>
+    <Version>1.0.0</Version>
+    <Authors>AshAuryn</Authors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Identity-safety / reproducibility:
+         - DebugType=none + DebugSymbols=false: no .pdb, so no embedded source paths.
+         - Deterministic + ContinuousIntegrationBuild: strips machine-specific absolute
+           paths from the assembly, so a decompiler can't read 'C:\Users\<you>\...'.
+         - EmbedUntrackedSources=false: don't bake local source into the DLL. -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
+    <Company></Company>
+  </PropertyGroup>
+
+  <!-- From the template: BepInEx core, Harmony, analyzers, PluginInfo, Unity types. -->
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.*" />
+    <PackageReference Include="BepInEx.PluginInfoProps" Version="1.*" />
+    <PackageReference Include="UnityEngine.Modules" Version="2023.2.19" IncludeAssets="compile" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Machine-specific paths (kept out of source control / the published repo) -->
+  <Import Project="$(MSBuildProjectDirectory)\..\solution_private.targets" />
+
+  <!-- Game + game-specific Unity DLLs. Private=False so we don't bundle copies. -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(GameManaged)Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(GameManaged)UnityEngine.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(GameManaged)Unity.TextMeshPro.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Auto-copy the built DLL into BepInEx\plugins\AshAuryn - (UI) Smaller Info Boxes -->
+  <Target Name="CopyDLLs" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).dll" DestinationFolder="$(Destination)" />
+  </Target>
+
+</Project>
